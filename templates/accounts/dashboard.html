@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">👋 Welcome {{ user.username }}</h2>
+
+<div class="row">
+
+    <div class="col-md-3">
+        <div class="card text-center shadow mb-3">
+            <div class="card-body">
+                <h5>Total Documents</h5>
+                <h2>{{ total_documents }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow mb-3">
+            <div class="card-body">
+                <h5>PDF Files</h5>
+                <h2>{{ pdf_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow mb-3">
+            <div class="card-body">
+                <h5>DOCX Files</h5>
+                <h2>{{ docx_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow mb-3">
+            <div class="card-body">
+                <h5>TXT Files</h5>
+                <h2>{{ txt_count }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<div class="mt-4">
+
+    <a href="{% url 'upload_document' %}" class="btn btn-primary">
+        📤 Upload Document
+    </a>
+
+    <a href="{% url 'document_list' %}" class="btn btn-success">
+        📂 My Documents
+    </a>
+
+</div>
+
+{% endblock %}
